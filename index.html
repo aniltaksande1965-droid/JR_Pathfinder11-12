@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Junior Career Interest Discovery Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--accent-1:#4facfe;--accent-2:#764ba2;--pink:#ff4fa3;--navy:#0b1f4d;--ink:#1c2541;--green:#1fbf75;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* EFFECT 1: animated gradient background */
+body{margin:0;font-family:'Nirmala UI','Noto Sans Devanagari',system-ui,sans-serif;color:#fff;line-height:1.5;min-height:100vh;background:linear-gradient(-45deg,#667eea,#764ba2,#f093fb,#4facfe);background-size:400% 400%;animation:grad 12s ease infinite}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(11,31,77,.93),rgba(14,90,120,.88) 55%,rgba(31,191,117,.8))}
+@keyframes grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+.screen{display:none}.screen.on{display:block}
+h1,h2,h3{color:var(--pink);margin:.3em 0}h1{font-size:clamp(28px,6vw,46px);line-height:1.15}
+.hi{display:block;font-size:.88em;opacity:.92;font-weight:400}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(4px)}
+.light{background:#fff;color:var(--ink)}.light h2,.light h3{color:#d81b78}
+button,.btn{font:inherit;min-height:48px;min-width:44px;border:0;border-radius:14px;padding:10px 20px;background:var(--pink);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:2px solid #fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe14f;outline-offset:2px}
+input,select{font:inherit;width:100%;min-height:48px;border-radius:12px;border:0;padding:8px 12px;margin:4px 0 12px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1 1 140px}
+#clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.chips span{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;margin:3px}
+/* EFFECT 8: typewriter caret */
+#typing{font-size:20px;min-height:32px}#typing::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}#typing.done::after{content:""}
+@keyframes blink{50%{opacity:0}}
+/* EFFECT 3: progress */
+#pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+#pfill{height:100%;width:0;background:var(--accent-1);transition:width .3s ease}
+.qtop{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ring{--p:0;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--pink) calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center;flex:none}
+.ring b{width:48px;height:48px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:13px}
+/* EFFECT 2: fade-in-up */
+.question-card{opacity:0;transform:translateY(20px);animation:fup .6s ease forwards}
+@keyframes fup{to{opacity:1;transform:none}}
+.q{font-size:clamp(21px,4.5vw,28px);font-weight:700;margin:10px 0 16px}
+/* EFFECT 4 + 9: ripple, option cards */
+.answer-btn{position:relative;overflow:hidden;display:block;width:100%;text-align:left;margin:10px 0;font-size:18px;font-weight:600;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);color:#fff;min-height:56px}
+.option-card{transition:all .2s ease}
+.option-card:hover{border-color:var(--accent-1);box-shadow:0 0 14px rgba(79,172,254,.7);transform:translateX(6px)}
+.option-card.selected{border-color:var(--accent-2);background:#efe6fb;color:var(--ink);box-shadow:0 0 20px rgba(118,75,162,.8)}
+.ripple{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+/* EFFECT 10: reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+/* EFFECT 6: flip card */
+.flip{width:300px;max-width:100%;height:200px;margin:16px auto;perspective:900px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.flipped>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:14px;backface-visibility:hidden;font-weight:700;font-size:19px}
+.flip .f{background:var(--accent-1);color:var(--navy)}.flip .b{background:var(--accent-2);transform:rotateY(180deg)}
+.bar{height:16px;border-radius:9px;background:#dde6f3;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-1),var(--green));transition:width 1.2s ease}
+.rk{display:grid;grid-template-columns:34px 1fr 64px;gap:10px;align-items:center;margin:12px 0}
+.rk .n{font-size:26px;font-weight:800;color:#d81b78}.big{font-size:30px;font-weight:800;color:var(--pink)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#sec{position:fixed;inset:0;background:rgba(11,31,77,.96);display:none;place-items:center;text-align:center;z-index:20;padding:20px}
+.cert{background:#fff;color:var(--ink);border:10px double var(--green);outline:6px solid var(--accent-1);outline-offset:-22px;border-radius:6px;padding:28px;text-align:center;page:cert}
+.cert h1,.cert h2{color:#d81b78}.cert .nm{font-size:38px;font-weight:800;color:#d81b78;border-bottom:2px solid var(--accent-1);display:inline-block;padding:0 20px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;text-align:left;margin:14px 0}.cg div{background:#eef6ff;border-radius:10px;padding:8px 10px;font-size:14px}
+.fine{font-size:12px;opacity:.85}
+.reduce *{animation:none!important;transition:none!important}
+.reduce .reveal,.reduce .question-card{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.question-card{opacity:1!important;transform:none!important}}
+@page cert{size:A4 landscape;margin:8mm}
+@media print{body{background:#fff!important;animation:none}body::before{display:none}.noprint{display:none!important}body.pc .screen:not(#cert),body.pr .screen:not(#result){display:none!important}.card{color:#000;background:#fff;border-color:#999}h1,h2,h3{color:#d81b78}}
+</style></head><body>
+<div class="wrap">
+<div class="row noprint" style="justify-content:flex-end;margin:0"><button class="ghost" id="rm" style="flex:0 0 auto;min-height:44px">Junior Career Interest Test<span class="hi">8th-9th-10th Std</span></button></div>
+
+<section id="s-welcome" class="screen on">
+<div class="reveal"><h1>DISCOVER YOUR INTERESTS. EXPLORE YOUR FUTURE!<span class="hi">अपनी रुचियां खोजें। अपना भविष्य जानें!</span></h1>
+<h3>Junior Student Career Interest Discovery Test<span class="hi">जूनियर स्टूडेंट करियर रुचि खोज टेस्ट</span></h3>
+<p id="typing"></p></div>
+<div class="card reveal"><div id="clock">--:--:--</div>
+<div class="chips"><span>Class 8th–10th / कक्षा 8–10</span><span>Age 12–15 / उम्र 12–15</span><span>15–20 min / मिनट</span><span>6 Areas / 6 क्षेत्र</span><span>Certificate / प्रमाणपत्र</span></div></div>
+<div class="card reveal"><p>Hello, Everyone! Thanks for joining! / नमस्ते, सभी का स्वागत है!</p>
+<p>Which activities do you enjoy the most? Science, technology, drawing, machines, nature, business or helping people? This fun test finds your six main interests, so you can explore them further. This is not a school exam. No answer is right or wrong.</p>
+<p class="hi">क्या आपने सोचा है कि आपको किस तरह के काम सबसे ज्यादा पसंद हैं? यह कोई School Exam नहीं है। यहां कोई जवाब सही या गलत नहीं है। बस वही चुनें जो आपको वास्तव में पसंद है।</p>
+<p><b>Be honest. Do not pick answers to impress friends or parents.<span class="hi">ईमानदारी से जवाब दें। दोस्तों या माता-पिता को प्रभावित करने के लिए जवाब न चुनें।</span></b></p>
+<p class="fine">For learning and exploration only, not a clinically validated test. No data leaves your device. Parents and teachers: please discuss results kindly. / केवल सीखने और खोज के लिए। आपका डेटा इसी डिवाइस पर रहता है।</p></div>
+<div class="row"><button id="start">START MY INTEREST TEST<span class="hi">टेस्ट शुरू करें</span></button><button class="ghost" id="resume" style="display:none">RESUME TEST / जारी रखें</button></div>
+</section>
+
+<section id="s-profile" class="screen"><h2>About You / आपके बारे में</h2><div class="card">
+<label>First name / पहला नाम</label><input id="pn" maxlength="30" autocomplete="off">
+<label>Age / उम्र</label><select id="pa"><option>12</option><option>13</option><option>14</option><option>15</option></select>
+<label>Class / कक्षा</label><select id="pc"><option>8th</option><option>9th</option><option>10th</option></select>
+<label>Board / बोर्ड</label><select id="pb"><option>CBSE</option><option>Other</option></select>
+<label>State (optional) / राज्य (वैकल्पिक)</label><input id="ps" maxlength="30">
+<div class="row"><button class="ghost" data-go="s-welcome">Back / वापस</button><button id="begin">Begin / शुरू करें</button></div></div></section>
+
+<section id="s-quiz" class="screen">
+<div id="pbar"><div id="pfill"></div></div>
+<div class="qtop"><div><b id="secn"></b><div id="qn" class="fine"></div></div><div class="ring" id="ring"><b id="rtxt">0%</b></div></div>
+<div id="pct" class="fine"></div><div class="fine" id="timer"></div>
+<div id="qbox" class="card question-card"></div>
+<div class="row"><button class="ghost" id="prev">PREVIOUS / पिछला</button><button id="next">NEXT / अगला</button><button class="ghost" id="exit">SAVE &amp; EXIT / सेव करें</button></div>
+</section>
+
+<section id="s-result" class="screen"><div id="rbox"></div></section>
+<section id="s-cert" class="screen"><div id="cbox"></div></section>
+</div>
+<div id="sec"><div><div class="big" id="cd">3</div><h2>बहुत बढ़िया! आपने यह Section पूरा कर लिया है। चलिए आगे बढ़ते हैं।</h2><p>Great job! Section complete. Let us move on.</p><button id="secgo">Continue / आगे बढ़ें</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const RM=()=>document.body.classList.contains('reduce')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- AREAS ---- */
+const A=[
+{ic:'🔬',en:'Science, Research & Discovery',hi:'विज्ञान, शोध और खोज',r:[['Space Researcher','अंतरिक्ष शोधकर्ता'],['Biotechnologist','बायोटेक्नोलॉजिस्ट']],sub:'Science, Maths, Geography / विज्ञान, गणित, भूगोल',tech:'Space tech, Biotechnology, Genetics (exploration topics)',act:'Grow a plant and note its height daily. / पौधा उगाकर रोज़ ऊंचाई लिखें।',m:'Curiosity about nature, experiments and how the world works. / प्रकृति और प्रयोगों में जिज्ञासा।'},
+{ic:'💻',en:'Technology, Computing & AI',hi:'तकनीक, कंप्यूटर और AI',r:[['AI & ML Engineer','AI/ML इंजीनियर'],['Cybersecurity Specialist','साइबर सुरक्षा विशेषज्ञ']],sub:'Maths, Computer Education, Digital Literacy / गणित, कंप्यूटर शिक्षा',tech:'AI, Data Science, Cloud, Cybersecurity, Blockchain (awareness)',act:'Try beginner block coding (Scratch). / Scratch से कोडिंग शुरू करें।',m:'Interest in computers, apps and smart systems. / कंप्यूटर, ऐप और स्मार्ट सिस्टम में रुचि।'},
+{ic:'🤖',en:'Engineering, Robotics & Innovation',hi:'इंजीनियरिंग, रोबोटिक्स और नवाचार',r:[['Robotics Engineer','रोबोटिक्स इंजीनियर'],['Aerospace Engineer','एयरोस्पेस इंजीनियर']],sub:'Science (electricity, energy), Maths, Work Education / विज्ञान, गणित, कार्य शिक्षा',tech:'Robotics, Drones, 3D printing, Renewable energy',act:'Build a paper bridge or a simple circuit with supervision. / बड़ों की देखरेख में पेपर ब्रिज या सर्किट बनाएं।',m:'Joy in building, fixing and improving machines. / चीज़ें बनाने और सुधारने में आनंद।'},
+{ic:'🎨',en:'Creative Arts, Design & Communication',hi:'कला, डिज़ाइन और संचार',r:[['UI/UX Designer','UI/UX डिज़ाइनर'],['Animator / Game Designer','एनिमेटर / गेम डिज़ाइनर']],sub:'Art-integrated learning, Languages, Computer Education / कला, भाषाएं',tech:'AR/VR, Digital content, Animation tools',act:'Make a digital poster or short animation. / डिजिटल पोस्टर या छोटा एनीमेशन बनाएं।',m:'Imagination, drawing, stories and design. / कल्पना, चित्र, कहानी और डिज़ाइन।'},
+{ic:'🤝',en:'People, Society, Education & Leadership',hi:'लोग, समाज, शिक्षा और नेतृत्व',r:[['Psychologist','मनोवैज्ञानिक'],['Teacher / Civil Services','शिक्षक / सिविल सेवा']],sub:'Social Science, Languages / सामाजिक विज्ञान, भाषाएं',tech:'Learning technology, Public-policy data tools',act:'Explain a topic to classmates or make an awareness poster. / कक्षा में कोई विषय समझाएं।',m:'Care for people, communication and fairness. / लोगों की मदद, संवाद और न्याय में रुचि।'},
+{ic:'💼',en:'Business, Finance, Nature & Practical Innovation',hi:'बिज़नेस, वित्त, प्रकृति और व्यावहारिक नवाचार',r:[['Entrepreneur','उद्यमी'],['Sustainability / Agri-tech Specialist','सस्टेनेबिलिटी / कृषि-तकनीक विशेषज्ञ']],sub:'Maths (money), Social Science (economics), Work Education / गणित, अर्थशास्त्र',tech:'Agri-tech, Fintech, Sustainable products',act:'Plan an imaginary small business with a simple budget. / छोटे काल्पनिक बिज़नेस का बजट बनाएं।',m:'Ideas for earning, saving, nature and practical solutions. / पैसे, प्रकृति और व्यावहारिक समाधान में रुचि।'}];
+// <<< KEEP YOUR EXISTING QUESTION DATA HERE >>>
+const SEC=['My Free Time|मेरा खाली समय','My Curiosity|मेरी जिज्ञासा','My Projects|मेरे प्रोजेक्ट','Problems I Solve|समस्याएं जो मैं हल करूं','How I Learn|मैं कैसे सीखता हूं','My Imagination|मेरी कल्पना'];
+// each: "stem EN|stem HI" then six options (one per area, in order) "EN|HI" separated by ;
+const Q=[
+['With a full free day, what would you do?|पूरा खाली दिन मिले तो क्या करेंगे?','Science experiment|Science प्रयोग;Build something on computer|Computer पर कुछ बनाना;Build a machine or robot|Machine या Robot बनाना;Draw or animate|Drawing या Animation;Help or teach people|लोगों की मदद या पढ़ाना;Plan a business idea|Business idea बनाना'],
+['What do you like to watch online?|Internet पर क्या देखना पसंद है?','Space and science|Space और Science;AI and computers|AI और Computer;Robots and machines|Robot और Machine;Art and animation|Art और Animation;How people behave|लोगों का व्यवहार;Business and money|Business और पैसा'],
+['Pick a school club|कौन सा क्लब चुनेंगे?','Science club|Science क्लब;Coding club|Coding क्लब;Robotics club|Robotics क्लब;Art or music club|कला/संगीत क्लब;Debate club|वाद-विवाद क्लब;Business club|Business क्लब'],
+['Which book would you pick?|कौन सी किताब उठाएंगे?','How nature works|प्रकृति कैसे काम करती है;How computers think|कंप्यूटर कैसे सोचते हैं;How machines are built|मशीनें कैसे बनती हैं;Drawing and design|ड्रॉइंग और डिज़ाइन;Stories of great leaders|महान नेताओं की कहानियां;Stories of entrepreneurs|उद्यमियों की कहानियां'],
+['Best gift for you?|आपके लिए सबसे अच्छा तोहफ़ा?','Microscope kit|माइक्रोस्कोप किट;Coding game|कोडिंग गेम;Robot kit|रोबोट किट;Art set|आर्ट सेट;Storytelling cards|कहानी कार्ड;Business board game|बिज़नेस गेम'],
+['Which place would you visit?|कहां घूमना चाहेंगे?','Science museum|साइंस म्यूज़ियम;Tech expo|टेक प्रदर्शनी;Engineering fair|इंजीनियरिंग मेला;Art gallery|आर्ट गैलरी;Historical place|ऐतिहासिक स्थान;Trade fair|व्यापार मेला'],
+['What do you wonder about?|आप किस बारे में सोचते हैं?','Why the sky is blue|आसमान नीला क्यों;How apps suggest videos|ऐप वीडियो कैसे सुझाते हैं;How a bridge stays up|पुल कैसे टिकता है;How movies are animated|फिल्में कैसे बनती हैं;Why people feel emotions|भावनाएं क्यों आती हैं;How shops earn profit|दुकान मुनाफ़ा कैसे कमाती है'],
+['Whom would you like to ask questions?|किससे सवाल पूछना चाहेंगे?','An astronomer|खगोलविद;An AI engineer|AI इंजीनियर;A robot maker|रोबोट निर्माता;A film animator|एनिमेटर;A teacher or counsellor|शिक्षक या काउंसलर;A business owner|व्यवसायी'],
+['Which news catches your eye?|कौन सी खबर पसंद आती है?','A new discovery|नई खोज;A new gadget or AI|नया गैजेट या AI;A new machine|नई मशीन;A new film or design|नई फिल्म या डिज़ाइन;A social issue|सामाजिक मुद्दा;Market news|बाज़ार की खबर'],
+['What would you open up to understand?|समझने के लिए क्या खोलकर देखेंगे?','Look at a leaf under a lens|पत्ती को लेंस से देखना;See how a website works|वेबसाइट कैसे चलती है;Open an old fan|पुराना पंखा खोलना;Study a poster design|पोस्टर का डिज़ाइन देखना;Learn why friends argue|दोस्त क्यों झगड़ते हैं;Find why a shop is busy|दुकान में भीड़ क्यों'],
+['Choose a field trip|कौन सी फील्ड ट्रिप?','Observatory|वेधशाला;Data centre|डेटा सेंटर;Factory|फैक्ट्री;Film studio|फिल्म स्टूडियो;Court or Parliament|अदालत या संसद;Bank or market|बैंक या बाज़ार'],
+['What would you ask an AI helper?|AI से क्या पूछेंगे?','How do stars form?|तारे कैसे बनते हैं?;How do I make a game?|गेम कैसे बनाएं?;How do I build a drone?|ड्रोन कैसे बनाएं?;How do I draw a character?|कैरेक्टर कैसे बनाएं?;How to be a good leader?|अच्छा लीडर कैसे बनें?;How to save and invest?|बचत और निवेश कैसे करें?'],
+['Pick a school project|कौन सा स्कूल प्रोजेक्ट बनाएंगे?','Solar system model|सौरमंडल मॉडल;AI app idea|AI ऐप आइडिया;Working robot|चलता रोबोट;Poster or animation|पोस्टर या एनीमेशन;Awareness campaign|जागरूकता अभियान;Small business model|छोटा बिज़नेस मॉडल'],
+['What would you show at a fair?|मेले में क्या दिखाएंगे?','Water purity test|पानी की जांच;Quiz app|क्विज़ ऐप;Electric car model|इलेक्ट्रिक कार मॉडल;Short film|छोटी फिल्म;Survey on habits|आदतों पर सर्वे;Craft stall|हस्तशिल्प स्टॉल'],
+['Your role in a team?|टीम में आपकी भूमिका?','Researcher|खोजकर्ता;Programmer|प्रोग्रामर;Builder|निर्माता;Designer|डिज़ाइनर;Speaker or leader|वक्ता या लीडर;Money planner|बजट योजनाकार'],
+['What would you make for a village?|गांव के लिए क्या बनाएंगे?','Clean water test|साफ़ पानी की जांच;Learning app|सीखने का ऐप;Solar lamp|सोलर लैंप;Wall painting|दीवार चित्र;Reading class|पढ़ने की क्लास;Plan to sell farm produce|उपज बेचने की योजना'],
+['Your weekend plan?|सप्ताहांत में क्या करेंगे?','Grow plants|पौधे उगाना;Try coding|कोडिंग करना;Fix a toy|खिलौना ठीक करना;Make a video|वीडियो बनाना;Volunteer|स्वयंसेवा;Run a juice stall|जूस स्टॉल चलाना'],
+['What would you proudly show?|गर्व से क्या दिखाएंगे?','Experiment result|प्रयोग का नतीजा;A program I wrote|मेरा प्रोग्राम;A model I built|मेरा बनाया मॉडल;My artwork|मेरी कलाकृति;A speech I gave|मेरा भाषण;My business plan|मेरी बिज़नेस योजना'],
+['Which problem is most interesting?|कौन सी समस्या रोचक लगेगी?','A nature or science problem|प्रकृति या विज्ञान की समस्या;A computer or data problem|कंप्यूटर या डेटा की समस्या;Making a machine better|मशीन को बेहतर बनाना;Improving a design|डिज़ाइन सुधारना;A problem of people or society|समाज की समस्या;Making a business succeed|बिज़नेस सफल बनाना'],
+['School wastes water. What would you do?|स्कूल में पानी बर्बाद होता है। क्या करेंगे?','Test the water|पानी जांचना;Make a tracking app|ट्रैकिंग ऐप बनाना;Make an auto-stop tap|ऑटो-बंद नल बनाना;Design a poster|पोस्टर बनाना;Talk to students|छात्रों से बात करना;Calculate savings|बचत का हिसाब लगाना'],
+['Traffic jam near school. Your idea?|स्कूल के पास जाम है। आपका आइडिया?','Study air pollution|प्रदूषण का अध्ययन;Smart signal software|स्मार्ट सिग्नल सॉफ्टवेयर;Design a better vehicle|बेहतर वाहन बनाना;Draw a clear road map|सड़क का नक्शा बनाना;Spread rule awareness|नियमों की जागरूकता;Study cost of delays|देरी की लागत देखना'],
+['Friends cannot agree. You would...|दोस्त सहमत नहीं हैं। आप...','Look at the facts|तथ्य देखेंगे;Make a voting app|वोट ऐप बनाएंगे;Build a decision spinner|निर्णय स्पिनर बनाएंगे;Draw a comic to explain|कॉमिक से समझाएंगे;Listen and help them agree|सुनकर सुलह कराएंगे;Split costs fairly|खर्च बराबर बांटेंगे'],
+['Which puzzle is the most fun?|कौन सी पहेली मज़ेदार है?','Science riddle|विज्ञान पहेली;Code puzzle|कोड पहेली;Mechanical puzzle|यांत्रिक पहेली;Picture puzzle|चित्र पहेली;Mystery of why people act|लोग ऐसा क्यों करते हैं;Money puzzle|पैसे की पहेली'],
+['Too much waste in your area. You...|इलाके में कचरा बहुत है। आप...','Study how waste rots|कचरा कैसे सड़ता है देखेंगे;Build a sorting app|छांटने का ऐप बनाएंगे;Build a sorting machine|कचरा छांटने की मशीन बनाएंगे;Make art from waste|कचरे से कला बनाएंगे;Run a cleanliness drive|सफाई अभियान चलाएंगे;Sell recycled products|रीसायकल चीज़ें बेचेंगे'],
+['How do you learn best?|आप सबसे अच्छा कैसे सीखते हैं?','By experiments|प्रयोग करके;By computer practice|कंप्यूटर अभ्यास से;By building models|मॉडल बनाकर;By drawing and colours|चित्र और रंगों से;By discussion|चर्चा से;By real money examples|असली लेन-देन से'],
+['Your favourite period?|पसंदीदा पीरियड?','Science lab|Science लैब;Computer class|कंप्यूटर क्लास;Craft or work education|कार्य शिक्षा;Art period|कला का पीरियड;Social science|सामाजिक विज्ञान;Maths money problems|पैसे के गणित सवाल'],
+['Choose a homework style|होमवर्क का तरीका चुनें','Observe nature and write|प्रकृति देखकर लिखना;Make a small program|छोटा प्रोग्राम बनाना;Build a model|मॉडल बनाना;Design a book cover|कवर डिज़ाइन करना;Interview elders|बड़ों का इंटरव्यू लेना;Make a budget|बजट बनाना'],
+['Teacher gives a choice. You pick...|शिक्षक विकल्प दें तो आप चुनेंगे...','Lab work|लैब का काम;Coding task|कोडिंग टास्क;Hands-on building|हाथ से बनाना;Creative task|रचनात्मक काम;Group discussion|समूह चर्चा;Shop case study|दुकान का केस स्टडी'],
+['Which tutorial would you watch?|कौन सा ट्यूटोरियल देखेंगे?','Science experiments|साइंस प्रयोग;Coding for beginners|शुरुआती कोडिंग;DIY machines|DIY मशीनें;Drawing lessons|ड्रॉइंग सबक;Public speaking|भाषण कला;Saving money|पैसे बचाना'],
+['Which item goes on your desk?|डेस्क पर क्या रखेंगे?','Telescope|दूरबीन;Laptop|लैपटॉप;Tool kit|टूल किट;Drawing tablet|ड्रॉइंग टैबलेट;Interview notebook|इंटरव्यू नोटबुक;Calculator and piggy bank|कैलकुलेटर और गुल्लक'],
+['In 2040 you invent...|2040 में आप क्या बनाएंगे?','Medicine from plants|पौधों से दवा;A smart AI helper|स्मार्ट AI सहायक;A flying vehicle|उड़ने वाला वाहन;A new animated world|नई एनीमेशन दुनिया;Better schools|बेहतर स्कूल;A green business|हरित व्यवसाय'],
+['You visit Mars. First job?|आप मंगल पर गए। पहला काम?','Study its soil|मिट्टी की जांच;Write navigation code|नेविगेशन कोड लिखना;Build the rover|रोवर बनाना;Design the base|बेस डिज़ाइन करना;Lead the crew|टीम का नेतृत्व;Plan supplies and cost|सामान और खर्च की योजना'],
+['Pick a superpower|कौन सी महाशक्ति चाहेंगे?','See tiny cells|सूक्ष्म कोशिकाएं देखना;Talk to computers|कंप्यूटर से बात करना;Build anything instantly|तुरंत कुछ भी बनाना;Paint reality|हकीकत को रंगना;Understand every person|हर इंसान को समझना;Turn ideas into profit|आइडिया से कमाई'],
+['On an island you would first...|द्वीप पर पहले क्या करेंगे?','Study sea life|समुद्री जीव देखना;Set up a network|नेटवर्क लगाना;Build a boat|नाव बनाना;Design a house|घर डिज़ाइन करना;Make rules for all|सबके लिए नियम बनाना;Plan a tourism business|पर्यटन की योजना'],
+['Which hero inspires you?|कौन सा हीरो प्रेरित करता है?','A scientist who cures disease|रोग ठीक करने वाला वैज्ञानिक;A coder who builds AI|AI बनाने वाला कोडर;An inventor of machines|मशीन आविष्कारक;An artist or filmmaker|कलाकार या फिल्मकार;A leader who helps many|सेवा करने वाला नेता;An entrepreneur who gives jobs|रोज़गार देने वाला उद्यमी'],
+['In 10 years you want to enjoy...|10 साल बाद आप क्या करना चाहेंगे?','Discovering new things|नई चीज़ें खोजना;Creating digital tools|डिजिटल टूल बनाना;Making useful things|उपयोगी चीज़ें बनाना;Creating art|कला रचना;Serving society|समाज की सेवा;Building ventures|उद्यम खड़ाकरना']
+];
+const b=s=>{const [e,h]=s.split('|');return `${e}<span class="hi">${h}</span>`};
+/* ---- STATE ---- */
+const KEY='jcit_v1';let S={p:{},a:Array(36).fill(null),i:0,t:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a&&x.a.length==36)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0);document.querySelectorAll('#'+id+' .reveal').forEach(watch)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+/* clock */
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString()},1000);$('clock').textContent=new Date().toLocaleTimeString();
+setInterval(()=>{if($('s-quiz').classList.contains('on')){S.t++;const m=Math.floor(S.t/60);$('timer').textContent='⏱ Time spent (not scored) / लगा समय (स्कोर नहीं): '+m+'m '+S.t%60+'s'}},1000);
+/* EFFECT 8: typewriter */
+(function(){const t='Answer honestly — there are no wrong answers!',el=$('typing');if(RM()){el.textContent=t;el.className='done';return}let i=0;const id=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(id);setTimeout(()=>el.className='done',2500)}},45)})();
+/* EFFECT 10: reveal observer */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.15});
+function watch(el){if(RM())el.classList.add('visible');else io.observe(el)}
+document.querySelectorAll('.reveal').forEach(watch);
+$('rm').onclick=()=>document.body.classList.toggle('reduce');
+/* EFFECT 4: delegated ripple */
+document.addEventListener('click',e=>{const t=e.target.closest('.answer-btn');if(!t||RM())return;const r=t.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';t.appendChild(s);setTimeout(()=>s.remove(),620)});
+/* EFFECT 3: progress */
+function updateProgress(answered,total){const p=Math.round(answered/total*100);$('pfill').style.width=p+'%';$('pct').textContent=p+'% complete / पूरा ('+answered+'/'+total+')';$('ring').style.setProperty('--p',p);$('rtxt').textContent=p+'%'}
+const answered=()=>S.a.filter(x=>x!==null).length;
+/* ---- FLOW ---- */
+if(answered()||S.p.name){$('resume').style.display='block'}
+$('start').onclick=()=>{S={p:{},a:Array(36).fill(null),i:0,t:0};save();show('s-profile')};
+$('resume').onclick=()=>{if(S.p.name!==undefined){show('s-quiz');renderQ()}else show('s-profile')};
+$('begin').onclick=()=>{S.p={name:$('pn').value.trim()||'Student',age:$('pa').value,cls:$('pc').value,board:$('pb').value,state:$('ps').value.trim(),date:new Date().toLocaleDateString()};save();show('s-quiz');renderQ()};
+function renderQ(){const q=Q[S.i],sec=Math.floor(S.i/6),o=q[1].split(';');
+$('secn').innerHTML=(sec+1)+'/6 — '+b(SEC[sec]);$('qn').textContent='Question / प्रश्न '+(S.i+1)+' of 36';
+let h='<div class="q">'+b(q[0])+'</div>';
+o.forEach((x,k)=>h+=`<button class="answer-btn option-card${S.a[S.i]===k?' selected':''}" data-k="${k}">${'ABCDEF'[k]}. ${b(x)}</button>`);
+h+=`<button class="answer-btn option-card${S.a[S.i]===-1?' selected':''}" data-k="-1">Not sure / पक्का नहीं पता</button>`;
+const bx=$('qbox');bx.innerHTML=h;bx.style.animation='none';bx.offsetHeight;bx.style.animation='';
+$('next').innerHTML=S.i==35?'COMPLETE ASSESSMENT / पूरा करें':'NEXT / अगला';updateProgress(answered(),36)}
+$('qbox').addEventListener('click',e=>{const t=e.target.closest('.answer-btn');if(!t)return;S.a[S.i]=+t.dataset.k;save();document.querySelectorAll('#qbox .option-card').forEach(c=>c.classList.toggle('selected',c===t));updateProgress(answered(),36)});
+$('prev').onclick=()=>{if(S.i>0){S.i--;save();renderQ()}};
+$('exit').onclick=()=>{save();$('resume').style.display='block';show('s-welcome')};
+$('next').onclick=()=>{
+if(S.i==35){if(answered()<36&&!confirm('Some questions are unanswered. The result will be provisional. Continue? / कुछ प्रश्न छूटे हैं, परिणाम अस्थायी होगा। आगे बढ़ें?'))return;finish();return}
+const was=S.i;S.i++;save();
+if(was%6==5){let n=3;$('cd').textContent=n;$('sec').style.display='grid';const id=setInterval(()=>{n--;if(n>0)$('cd').textContent=n;else{clearInterval(id)}},1000)}
+renderQ()};
+$('secgo').onclick=()=>$('sec').style.display='none';
+/* ---- SCORING ---- */
+// <<< KEEP YOUR EXISTING SCORING LOGIC HERE >>>
+// Each answered question gives 3 points (strong preference) to the chosen area. Not sure = no score.
+function calc(){const n=S.a.filter(x=>x!==null&&x>=0).length;
+const r=A.map((a,k)=>{const c=S.a.filter(x=>x===k).length;const sc=n?Math.round(c/n*100):0;
+const lv=n<6||c==0?'Not Enough Evidence':sc>=30?'Very High Interest':sc>=22?'High Interest':sc>=14?'Moderate Interest':'Emerging Interest';
+const ev=Q.map((q,i)=>S.a[i]===k?q[1].split(';')[k].split('|')[0]:null).filter(Boolean);
+return {k,c,sc,lv,ev,pts:c*3}});
+const o=[...r].sort((x,y)=>y.sc-x.sc||x.k-y.k);o.forEach((x,i)=>x.rank=i&&x.sc==o[i-1].sc?o[i-1].rank:i+1);
+return {n,o,conf:n>=30?'High':n>=18?'Medium':'Low',prov:answered()<36}}
+function animateCount(el,target,duration=1500){if(RM()){el.textContent=target;return}const t0=performance.now();(function f(t){const p=Math.min((t-t0)/duration,1);el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(f)})(t0)}
+/* EFFECT 7: confetti */
+function launchConfetti(){if(RM())return;for(let i=0;i<60;i++){const d=document.createElement('div');d.style.cssText=`position:fixed;top:-12px;left:${Math.random()*100}vw;width:10px;height:14px;z-index:30;pointer-events:none;background:hsl(${Math.random()*360},90%,60%)`;document.body.appendChild(d);const a=d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(105vh) rotate(${Math.random()*720}deg)`,opacity:.8}],{duration:2000+Math.random()*1500,easing:'ease-in'});a.onfinish=()=>d.remove()}}
+function finish(){S.done=true;save();render();show('s-result');launchConfetti()}
+/* ---- RESULT ---- */
+function render(){const R=calc(),top=R.o[0],p=S.p;
+let h=`<h1 class="reveal">Your Interest Profile<span class="hi">आपकी रुचि प्रोफ़ाइल</span></h1>
+<div class="card reveal"><b>${p.name}</b> · Class ${p.cls} · Age ${p.age} · ${p.board}${p.state?' · '+p.state:''} · ${p.date}<br>Answered / उत्तर दिए: <b>${answered()}/36</b> · Confidence / भरोसा: <b>${R.conf}</b> ${R.prov?'· <b>Provisional result / अस्थायी परिणाम</b>':''}</div>`;
+h+=`<div class="flip" id="flip" tabindex="0" role="button"><div><div class="f">Click to see your top interest area!<br>अपना सबसे ऊपर का क्षेत्र देखें!</div><div class="b"><span>${top.sc?A[top.k].ic+'<br>'+A[top.k].en+'<span class="hi">'+A[top.k].hi+'</span>':'Not enough evidence yet / अभी पर्याप्त जानकारी नहीं'}<br><span class="big" id="topsc">0</span>/100</span></div></div></div>`;
+h+=`<div class="card light reveal"><h2>Six Areas of Interest / छह रुचि क्षेत्र</h2>`;
+R.o.forEach(x=>h+=`<div class="rk"><div class="n">${x.rank}</div><div><b>${A[x.k].ic} ${A[x.k].en}</b> <span class="fine">${A[x.k].hi}</span><div class="bar"><i data-w="${x.sc}"></i></div><span class="fine">${x.lv}</span></div><div class="big" style="color:#d81b78;font-size:22px">${x.sc}</div></div>`);
+h+=`<p class="fine">Score = share of your valid answers that chose this area. A low score only means less interest shown here, not lack of ability. / कम स्कोर का मतलब क्षमता की कमी नहीं है।</p></div>`;
+R.o.forEach(x=>{const a=A[x.k];h+=`<details class="card light reveal"><summary>${a.ic} ${x.rank}. ${a.en} — ${x.sc}/100</summary>
+<p><b>What it means / अर्थ:</b> ${a.m}</p><p><b>Your matching answers (${x.c}) / आपके उत्तर:</b> ${x.ev.slice(0,6).join('; ')||'None yet / अभी नहीं'}</p>
+<p><b>School subjects / स्कूल विषय:</b> ${a.sub}</p><p><b>Technologies to explore / खोजने योग्य तकनीकें:</b> ${a.tech}. Advanced topics are enrichment, not required in Class 8–9.</p>
+<p><b>Possible career examples / संभावित करियर:</b> ${a.r.map(r=>r[0]+' / '+r[1]).join('; ')}</p><p><b>Try this / करके देखें:</b> ${a.act}</p></details>`});
+h+=`<div class="card reveal"><h2>Next Steps / अगले कदम</h2><ol><li>Do the top activity above this week. / इस हफ़्ते ऊपर की गतिविधि करें।</li><li>Talk about results with parents or teachers. / परिणाम पर माता-पिता या शिक्षक से बात करें।</li><li>Try one new club or hobby. / कोई नया क्लब या शौक आज़माएं।</li><li>Pick one project from your top 2 areas. / अपने टॉप 2 क्षेत्रों से एक प्रोजेक्ट चुनें।</li><li>Retake after 6 months. / 6 महीने बाद फिर करें।</li></ol>
+<p>आपको अभी अपना Career चुनने की जरूरत नहीं है। अलग-अलग विषयों और गतिविधियों को Explore करें। आपकी रुचियां समय के साथ बदल सकती हैं।<br>You do not need to choose a career now. Explore, learn and stay open to new chances.</p></div>
+<div class="row noprint"><button id="vcert">DOWNLOAD / VIEW CERTIFICATE<span class="hi">प्रमाणपत्र</span></button><button id="prr">DOWNLOAD FULL REPORT AS PDF<span class="hi">रिपोर्ट PDF</span></button><button id="jx" class="ghost">EXPORT JSON</button><button id="nt" class="ghost">START NEW TEST / नया टेस्ट</button></div>`;
+$('rbox').innerHTML=h;
+const f=$('flip');f.onclick=()=>f.classList.toggle('flipped');f.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')f.classList.toggle('flipped')};
+document.querySelectorAll('#rbox .reveal').forEach(watch);
+setTimeout(()=>{document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');animateCount($('topsc'),top.sc)},300);
+$('vcert').onclick=()=>{cert(R);show('s-cert')};
+$('prr').onclick=()=>{document.querySelectorAll('#rbox details').forEach(d=>d.open=true);document.body.className='pr';print();document.body.classList.remove('pr')};
+$('jx').onclick=()=>{const bl=new Blob([JSON.stringify({profile:S.p,answers:S.a,results:R.o.map(x=>({area:A[x.k].en,score:x.sc,level:x.lv,rank:x.rank}))},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='interest-results.json';a.click()};
+$('nt').onclick=()=>{if(confirm('Start new test? Old data will be cleared. / नया टेस्ट शुरू करें? पुराना डेटा हट जाएगा।')){localStorage.removeItem(KEY);location.reload()}}}
+function cert(R){const p=S.p;if(!S.cn){S.cn='JCI-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(Math.random()*900+100);save()}
+$('cbox').innerHTML=`<div class="cert"><h1>CERTIFICATE OF COMPLETION<span class="hi">पूर्णता प्रमाणपत्र</span></h1><h3>JUNIOR STUDENT CAREER INTEREST DISCOVERY TEST</h3>
+<p>This is to recognise / यह प्रमाणित करता है कि</p><div class="nm">${p.name}</div>
+<p>Class ${p.cls} · Age ${p.age} · ${p.date} · Certificate No. ${S.cn} · ${R.prov?'Provisional / अस्थायी':'Completed / पूर्ण'}</p>
+<p class="fine">This certificate recognises successful completion of the test. The student explored six broad areas of interest and received a personal interest profile for career awareness.<br>छात्र ने छह रुचि क्षेत्रों को खोजा और अपनी रुचि प्रोफ़ाइल पाई।</p>
+<div class="cg">${R.o.map(x=>`<div><b>${x.rank}. ${A[x.k].ic} ${A[x.k].en}</b> — ${x.sc}/100<br><span class="fine">${A[x.k].hi}</span><br>Possible roles / संभावित भूमिकाएं: ${A[x.k].r.map(r=>r[0]+' ('+r[1]+')').join(', ')}</div>`).join('')}</div>
+<h3>Your interests are your starting point. Keep exploring, learning and growing!<span class="hi">आपकी रुचियां आपकी शुरुआत हैं। खोजते, सीखते और बढ़ते रहें!</span></h3>
+<p class="fine">Career Exploration Certificate · Not an academic qualification · Not a professional psychometric certification · Not a career selection or employment guarantee</p></div>
+<div class="row noprint"><button id="pc1">PRINT / SAVE AS PDF · प्रिंट</button><button class="ghost" data-go="s-result">VIEW FULL INTEREST REPORT / पूरी रिपोर्ट</button></div>`;
+$('pc1').onclick=()=>{document.body.className='pc';print();document.body.classList.remove('pc')}}
+if(S.done){render()}
+</script>
+<!--
+INTEGRATION NOTES
+- Effect 1: nothing needed, applies to body.
+- Effect 2: add class="question-card" to each question block.
+- Effect 3: add #pbar/#pfill/#pct and call updateProgress(answered,total) on every answer change.
+- Effect 4: add class="answer-btn" to option buttons (position:relative; overflow:hidden).
+- Effect 5: call animateCount(el,target) when results show.
+- Effect 6: add .flip with .f and .b panels; JS toggles .flipped.
+- Effect 7: call launchConfetti() once on final submit only.
+- Effect 8: add <p id="typing"></p> under the title.
+- Effect 9: add class="option-card" to option wrappers; JS toggles .selected.
+- Effect 10: add class="reveal" to intro, section headings and results.
+-->
+</body></html>
